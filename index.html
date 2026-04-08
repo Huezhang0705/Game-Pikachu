@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pikachu Onet Match</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Screens -->
+        <div id="start-screen" class="screen active">
+            <div class="glass-panel">
+                <h1>Onet Match</h1>
+                <p>Connect identical tiles with a path that bends at most 2 times.</p>
+                <div class="level-select">
+                    <label>Board Size:</label>
+                    <select id="board-size-select">
+                        <option value="1">Dễ (8x4)</option>
+                        <option value="2" selected>Trung bình (10x6)</option>
+                        <option value="3">Khó (14x8)</option>
+                    </select>
+                </div>
+                <button id="btn-start" class="btn primary">Play Game</button>
+            </div>
+        </div>
+
+        <div id="playing-screen" class="screen">
+            <header class="game-header">
+                <div class="stat-box">
+                    <span class="label">Score</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat-box timer-box">
+                    <span class="label">Time</span>
+                    <span id="time" class="value">0</span>
+                </div>
+                <div class="controls">
+                    <button id="btn-hint" class="btn icon-btn" title="Hint (H)">
+                        💡 <span id="hint-count" class="badge">3</span>
+                    </button>
+                    <button id="btn-shuffle" class="btn icon-btn" title="Shuffle (S)">
+                        🔀 <span id="shuffle-count" class="badge">3</span>
+                    </button>
+                    <button id="btn-pause" class="btn icon-btn" title="Pause">⏸️</button>
+                </div>
+            </header>
+            
+            <main class="game-board-container" id="board-container">
+                <div id="board" class="board"></div>
+                <svg id="svg-paths" class="svg-paths"></svg>
+            </main>
+        </div>
+
+        <div id="pause-screen" class="screen overlay">
+            <div class="glass-panel">
+                <h2>Game Paused</h2>
+                <button id="btn-resume" class="btn primary">Resume</button>
+                <button id="btn-quit" class="btn secondary">Quit to Menu</button>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="screen overlay">
+            <div class="glass-panel">
+                <h2>Time's Up!</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="btn-retry" class="btn primary">Try Again</button>
+                <button id="btn-menu-from-lose" class="btn secondary">Main Menu</button>
+            </div>
+        </div>
+
+        <div id="win-screen" class="screen overlay">
+            <div class="glass-panel">
+                <h2>You Win! 🎉</h2>
+                <p>Score: <span id="win-score">0</span></p>
+                <button id="btn-next-level" class="btn primary">Next Level</button>
+                <button id="btn-menu-from-win" class="btn secondary">Main Menu</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
